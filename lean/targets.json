@@ -9,5 +9,35 @@
   "harness_revision": "2013bfc6f06d0a547d796402183209880f496026",
   "repository": "lean4human/L4H-20261227-163324-51AE-CompleteSymmetricDigraphCyclePackingBound",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "written-result",
+      "state": "preparing",
+      "target_digest": "b9d470ea354d36348fc12a18b2b7f13c6b9d8e2a09b075f86eee71865202abaa",
+      "source": {
+        "revision": "b5205b4fd4711a05602a23c9caf8899022cb5e06",
+        "path": "README.md",
+        "sha256": "9202973b321f193b7a98517a0e86de92ee5d879e397b88582b4089c395eff0a0",
+        "authors": [
+          "Noga Alon",
+          "Colin McDiarmid",
+          "Michael Molloy"
+        ],
+        "locator": "Open Problem Garden 49573, discussion, first paragraph on the complete symmetric digraph",
+        "prior_credit": "Alon, McDiarmid and Molloy used the complete symmetric digraph to show that the proposed bound cannot be increased. The cycle and arc set conventions follow @LAPRAI in Open Math Agents."
+      },
+      "reading": {
+        "en": {
+          "statement": "For each integer $k\\ge 0$, the complete symmetric digraph on $k+1$ vertices contains at most $\\binom{k+1}{2}$ pairwise arc-disjoint directed cycles in any one family.",
+          "title": "An upper bound for cycle packings in the complete symmetric digraph",
+          "value": "The upper bound explains why the regular digraph conjecture cannot guarantee a larger family."
+        },
+        "zh": {
+          "statement": "对每个整数 $k\\ge 0$，在 $k+1$ 个顶点的完全对称有向图中，任何一族两两不共用弧的有向圈至多有 $\\binom{k+1}{2}$ 个。",
+          "title": "完全对称有向图中不共用弧的圈数上界",
+          "value": "这个上界解释了为什么正则有向图猜想所保证的圈数无法再增加。"
+        }
+      }
+    }
+  }
 }
