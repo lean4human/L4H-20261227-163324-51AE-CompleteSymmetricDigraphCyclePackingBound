@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At degree zero it reduces to one vertex and no arcs.",
+      "clause": "graph",
+      "conclusion": "This is the extremal input graph for the upper bound on any packing.",
+      "definitions": "Two distinct vertices carry one arc in each direction, as encoded by inequality.",
+      "dependencies": "The finite vertex type and inequality determine the arc set without auxiliary hypotheses.",
+      "hypotheses": "The chosen adjacency relation excludes loops and includes every other ordered pair.",
+      "nonvacuity": "At degree one the two available arcs give one directed cycle.",
+      "quantifiers": "For each natural degree the vertex set is fixed to the finite type with one more element.",
+      "scope_and_credit": "The complete symmetric example is given by the original authors on the second page.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty family satisfies the premise without requiring any cycle.",
+      "clause": "family",
+      "conclusion": "The bound applies to arbitrary valid witnesses, including a maximum family if one is chosen.",
+      "definitions": "The predicate indexes the directed cycles and tests disjointness of their ordered arc sets.",
+      "dependencies": "The shared packing predicate carries all cycle and disjointness constraints.",
+      "hypotheses": "The family is assumed only to exist in the displayed complete symmetric graph.",
+      "nonvacuity": "The family of one directed cycle per unordered pair gives valid nonempty witnesses at positive degree.",
+      "quantifiers": "The upper bound is required for every natural size of family satisfying the packing predicate.",
+      "scope_and_credit": "The Garden claims sharpness of the universal guarantee from this specific graph.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The inequality forces zero cycles when the ground graph is a singleton.",
+      "clause": "bound",
+      "conclusion": "There can be no more cycles than unordered pairs of vertices in this graph.",
+      "definitions": "The binomial count is half of the count of ordered pairs of distinct vertices.",
+      "dependencies": "The checked Lean proof injects two selected arc positions per cycle into the finite set of off-diagonal pairs.",
+      "hypotheses": "Two arcs are necessary per cycle and their use is disjoint across the family.",
+      "nonvacuity": "Selecting the two opposite arcs for each unordered pair makes the inequality an equality.",
+      "quantifiers": "Every admissible packing of the complete symmetric graph is bounded in size.",
+      "scope_and_credit": "This is the exact upper bound stated by the authors, independently verified here in Lean.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "In a loopless graph one position is impossible, and two positions can be used with opposite arcs.",
+      "clause": "cycle",
+      "conclusion": "Every member of the packing is a simple directed cycle with prescribed closing step.",
+      "definitions": "The cycle is an injective vertex map indexed cyclically by a finite type.",
+      "dependencies": "The finite index type represents the length and injectivity ensures distinct positions.",
+      "hypotheses": "Positivity and injectivity forbid the empty sequence and repeated vertices.",
+      "nonvacuity": "Two opposite arcs support the injective two-position cycle used by the complete symmetric examples.",
+      "quantifiers": "Each selected family member has its own positive number of vertex positions.",
+      "scope_and_credit": "The source uses ordinary directed cycles and the adaptation credits the reused Open Math Agents encoding.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At length two the two required ordered pairs have opposite directions.",
+      "clause": "successor",
+      "conclusion": "The map describes a closed directed cycle that uses only arcs of the input graph.",
+      "definitions": "The finite rotation advances the index and wraps its last position to the first.",
+      "dependencies": "The Mathlib rotation and ordered adjacency relation supply the exact direction at each index.",
+      "hypotheses": "The required direction is from the current vertex to its cyclic successor.",
+      "nonvacuity": "The complete symmetric graph supplies both directions between each pair of distinct vertices.",
+      "quantifiers": "For each family member the adjacency obligation applies to every index in its own finite type.",
+      "scope_and_credit": "This implements the ordinary directed cycle convention and the credited finite rotation construction.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Opposite directions may be used independently, and shared vertices are permitted.",
+      "clause": "disjoint",
+      "conclusion": "The sets have empty intersection for distinct entries in the family.",
+      "definitions": "Each arc set is the range of ordered pairs obtained by cyclic succession.",
+      "dependencies": "The set range exposes precisely the arcs from each cycle and Mathlib Disjoint compares these ranges.",
+      "hypotheses": "Only equality of entire ordered pairs identifies use of the same arc.",
+      "nonvacuity": "Two cycles through a shared vertex can still use disjoint ordered pairs.",
+      "quantifiers": "Every pair of distinct family indices is compared, regardless of their lengths.",
+      "scope_and_credit": "The Garden asks for arc-disjointness, with the named Lean source supplying the range convention.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "56271e40f98763e8101697817b38f338245fb95bac4a12a819a235f05e1af6e8",
+  "repository": "lean4human/L4H-20261227-163324-51AE-CompleteSymmetricDigraphCyclePackingBound",
+  "reviewer_operation": "site-review-JuVbmbfAhPSfZxbGr2RKAgBUZeSVR0t9xXIf3VW_uGM",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The six clauses exhaust the mathematical content of this written example. They specify the exact graph, the arbitrary family under test, the upper bound and each cycle and arc-disjointness condition. The citable source observation and both frozen language statements use the same convention, and the frozen Lean upper bound has an independent local proof.",
+  "source_digest": "9202973b321f193b7a98517a0e86de92ee5d879e397b88582b4089c395eff0a0",
+  "target_id": "proposition"
+}

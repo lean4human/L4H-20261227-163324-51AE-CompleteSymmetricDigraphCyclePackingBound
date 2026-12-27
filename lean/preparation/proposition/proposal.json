@@ -1,0 +1,107 @@
+{
+  "clauses": [
+    {
+      "excerpt": "complete symmetric digraph",
+      "id": "graph",
+      "lean_fragment": "fun u v : Fin (k + 1) => u ≠ v",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "complete symmetric digraph",
+      "id": "family",
+      "lean_fragment": "PacksDirectedCycles (fun u v : Fin (k + 1) => u ≠ v) r",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$ {k+1 \\choose 2} $ would be best possible",
+      "id": "bound",
+      "lean_fragment": "r ≤ (k + 1).choose 2",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "the complete symmetric digraph",
+      "id": "cycle",
+      "lean_fragment": "0 < m i ∧ Function.Injective (c i)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "the complete symmetric digraph",
+      "id": "successor",
+      "lean_fragment": "∀ j, A (c i j) (c i (finRotate (m i) j))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "the complete symmetric digraph",
+      "id": "disjoint",
+      "lean_fragment": "∀ i j, i ≠ j →\n      Disjoint (Set.range fun a => (c i a, c i (finRotate (m i) a)))\n        (Set.range fun b => (c j b, c j (finRotate (m j) b)))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "written-result",
+  "producer_operation": "site-publication-b5205b4fd4711a05602a23c9caf8899022cb5e06",
+  "reading": {
+    "en": {
+      "contribution": "The upper bound explains why the regular digraph conjecture cannot guarantee a larger family.",
+      "credit": "Alon, McDiarmid and Molloy used the complete symmetric digraph to show that the proposed bound cannot be increased. The cycle and arc set conventions follow @LAPRAI in Open Math Agents.",
+      "motivation": "What limits the number of disjoint arc sets when every pair of vertices is joined in both directions?",
+      "statement": "For each integer $k\\ge 0$, the complete symmetric digraph on $k+1$ vertices contains at most $\\binom{k+1}{2}$ pairwise arc-disjoint directed cycles in any one family.",
+      "title": "An upper bound for cycle packings in the complete symmetric digraph"
+    },
+    "zh": {
+      "contribution": "这个上界解释了为什么正则有向图猜想所保证的圈数无法再增加。",
+      "credit": "Alon、McDiarmid 和 Molloy 用完全对称有向图说明了猜想中的保证值无法提高。圈与弧集的定义沿用 Open Math Agents 中 @LAPRAI 的约定。",
+      "motivation": "每对顶点之间都有双向弧，为什么仍然不能选出更多互不共用弧的圈？",
+      "statement": "对每个整数 $k\\ge 0$，在 $k+1$ 个顶点的完全对称有向图中，任何一族两两不共用弧的有向圈至多有 $\\binom{k+1}{2}$ 个。",
+      "title": "完全对称有向图中不共用弧的圈数上界"
+    }
+  },
+  "repository": "lean4human/L4H-20261227-163324-51AE-CompleteSymmetricDigraphCyclePackingBound",
+  "review_scope": {
+    "boundary_cases": "The one-vertex graph has no loop. A family of size zero is permitted. At degree one there is a directed cycle of length two.",
+    "correspondence": {
+      "conclusion": "The size of any such family is at most the stated binomial coefficient.",
+      "correspondence": "The family is indexed by a finite type of the required cardinality. Each member has its own length. Pairwise disjointness tests sets of ordered arcs and allows shared vertices.",
+      "definitions": "A positive-length sequence of distinct vertices follows directed arcs, including the last step back to the first vertex. Each ordered pair denotes one arc.",
+      "hypotheses": "Each pair of distinct vertices carries exactly one arc in each direction. There are no loops. A cycle is simple and directed. Cycles of length two are allowed, as are vertices shared by different cycles.",
+      "reviewer": "site-review-JuVbmbfAhPSfZxbGr2RKAgBUZeSVR0t9xXIf3VW_uGM",
+      "scope": "This captures the upper bound supplied by the example. The general existence assertion is the separate conjecture.",
+      "source_statement": "For each integer $k\\ge 0$, the complete symmetric digraph on $k+1$ vertices contains at most $\\binom{k+1}{2}$ pairwise arc-disjoint directed cycles in any one family."
+    },
+    "dependencies": "Finite index types, cyclic successor, injective functions, ordered pairs and disjoint sets in Mathlib. PacksDirectedCycles is defined in this file.",
+    "domains": "Natural numbers k and r. The vertex set is a standard finite set of size k plus one.",
+    "nonvacuity": "The complete symmetric graph on two vertices admits a one-cycle family using the two opposite arcs.",
+    "preparer": "site-publication-b5205b4fd4711a05602a23c9caf8899022cb5e06",
+    "reviewer": "site-review-JuVbmbfAhPSfZxbGr2RKAgBUZeSVR0t9xXIf3VW_uGM",
+    "source_sha256": "9202973b321f193b7a98517a0e86de92ee5d879e397b88582b4089c395eff0a0",
+    "target_digest": "b9d470ea354d36348fc12a18b2b7f13c6b9d8e2a09b075f86eee71865202abaa"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Noga Alon",
+      "Colin McDiarmid",
+      "Michael Molloy"
+    ],
+    "locator": "Open Problem Garden 49573, discussion, first paragraph on the complete symmetric digraph",
+    "path": "README.md",
+    "prior_credit": "Alon, McDiarmid and Molloy used the complete symmetric digraph to show that the proposed bound cannot be increased. The cycle and arc set conventions follow @LAPRAI in Open Math Agents.",
+    "revision": "b5205b4fd4711a05602a23c9caf8899022cb5e06",
+    "sha256": "9202973b321f193b7a98517a0e86de92ee5d879e397b88582b4089c395eff0a0"
+  },
+  "source_digest": "9202973b321f193b7a98517a0e86de92ee5d879e397b88582b4089c395eff0a0",
+  "sources": {
+    "README.md": {
+      "sha256": "9202973b321f193b7a98517a0e86de92ee5d879e397b88582b4089c395eff0a0"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Logic.Equiv.Fin.Rotate\nimport Mathlib.Data.Fintype.Card\nimport Mathlib.Data.Nat.Choose.Basic\nimport Mathlib.Data.Set.Lattice.Disjoint\nimport Mathlib.Data.Set.Lattice.Image\n\ndef PacksDirectedCycles {V : Type} (A : V → V → Prop) (r : ℕ) : Prop :=\n  ∃ (m : Fin r → ℕ) (c : ∀ i, Fin (m i) → V),\n    (∀ i, 0 < m i ∧ Function.Injective (c i) ∧\n      ∀ j, A (c i j) (c i (finRotate (m i) j))) ∧\n    ∀ i j, i ≠ j →\n      Disjoint (Set.range fun a => (c i a, c i (finRotate (m i) a)))\n        (Set.range fun b => (c j b, c j (finRotate (m j) b)))\n\ndef wishpool_target_prop : Prop :=\n  ∀ k r : ℕ, PacksDirectedCycles (fun u v : Fin (k + 1) => u ≠ v) r →\n    r ≤ (k + 1).choose 2\n",
+    "state": "preparing",
+    "target_digest": "b9d470ea354d36348fc12a18b2b7f13c6b9d8e2a09b075f86eee71865202abaa"
+  },
+  "target_id": "proposition"
+}

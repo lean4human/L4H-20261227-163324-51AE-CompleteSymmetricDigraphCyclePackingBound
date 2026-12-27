@@ -12,20 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "written-result",
-      "state": "preparing",
-      "target_digest": "b9d470ea354d36348fc12a18b2b7f13c6b9d8e2a09b075f86eee71865202abaa",
-      "source": {
-        "revision": "b5205b4fd4711a05602a23c9caf8899022cb5e06",
-        "path": "README.md",
-        "sha256": "9202973b321f193b7a98517a0e86de92ee5d879e397b88582b4089c395eff0a0",
-        "authors": [
-          "Noga Alon",
-          "Colin McDiarmid",
-          "Michael Molloy"
-        ],
-        "locator": "Open Problem Garden 49573, discussion, first paragraph on the complete symmetric digraph",
-        "prior_credit": "Alon, McDiarmid and Molloy used the complete symmetric digraph to show that the proposed bound cannot be increased. The cycle and arc set conventions follow @LAPRAI in Open Math Agents."
-      },
       "reading": {
         "en": {
           "statement": "For each integer $k\\ge 0$, the complete symmetric digraph on $k+1$ vertices contains at most $\\binom{k+1}{2}$ pairwise arc-disjoint directed cycles in any one family.",
@@ -37,7 +23,45 @@
           "title": "完全对称有向图中不共用弧的圈数上界",
           "value": "这个上界解释了为什么正则有向图猜想所保证的圈数无法再增加。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "The one-vertex graph has no loop. A family of size zero is permitted. At degree one there is a directed cycle of length two.",
+        "correspondence": {
+          "conclusion": "The size of any such family is at most the stated binomial coefficient.",
+          "correspondence": "The family is indexed by a finite type of the required cardinality. Each member has its own length. Pairwise disjointness tests sets of ordered arcs and allows shared vertices.",
+          "definitions": "A positive-length sequence of distinct vertices follows directed arcs, including the last step back to the first vertex. Each ordered pair denotes one arc.",
+          "hypotheses": "Each pair of distinct vertices carries exactly one arc in each direction. There are no loops. A cycle is simple and directed. Cycles of length two are allowed, as are vertices shared by different cycles.",
+          "reviewer": "site-review-JuVbmbfAhPSfZxbGr2RKAgBUZeSVR0t9xXIf3VW_uGM",
+          "scope": "This captures the upper bound supplied by the example. The general existence assertion is the separate conjecture.",
+          "source_statement": "For each integer $k\\ge 0$, the complete symmetric digraph on $k+1$ vertices contains at most $\\binom{k+1}{2}$ pairwise arc-disjoint directed cycles in any one family."
+        },
+        "dependencies": "Finite index types, cyclic successor, injective functions, ordered pairs and disjoint sets in Mathlib. PacksDirectedCycles is defined in this file.",
+        "domains": "Natural numbers k and r. The vertex set is a standard finite set of size k plus one.",
+        "evidence": {
+          "audit_sha256": "d2f7880a152c6fc871647b8d294c381268c9103e82c01cab5c898b3c94db881f",
+          "owner_pull_request": 1,
+          "proposal_sha256": "56271e40f98763e8101697817b38f338245fb95bac4a12a819a235f05e1af6e8"
+        },
+        "nonvacuity": "The complete symmetric graph on two vertices admits a one-cycle family using the two opposite arcs.",
+        "preparer": "site-publication-b5205b4fd4711a05602a23c9caf8899022cb5e06",
+        "reviewer": "site-review-JuVbmbfAhPSfZxbGr2RKAgBUZeSVR0t9xXIf3VW_uGM",
+        "source_sha256": "9202973b321f193b7a98517a0e86de92ee5d879e397b88582b4089c395eff0a0",
+        "target_digest": "b9d470ea354d36348fc12a18b2b7f13c6b9d8e2a09b075f86eee71865202abaa"
+      },
+      "source": {
+        "authors": [
+          "Noga Alon",
+          "Colin McDiarmid",
+          "Michael Molloy"
+        ],
+        "locator": "Open Problem Garden 49573, discussion, first paragraph on the complete symmetric digraph",
+        "path": "README.md",
+        "prior_credit": "Alon, McDiarmid and Molloy used the complete symmetric digraph to show that the proposed bound cannot be increased. The cycle and arc set conventions follow @LAPRAI in Open Math Agents.",
+        "revision": "b5205b4fd4711a05602a23c9caf8899022cb5e06",
+        "sha256": "9202973b321f193b7a98517a0e86de92ee5d879e397b88582b4089c395eff0a0"
+      },
+      "state": "ready",
+      "target_digest": "b9d470ea354d36348fc12a18b2b7f13c6b9d8e2a09b075f86eee71865202abaa"
     }
   }
 }
